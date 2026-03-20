@@ -1,0 +1,173 @@
+body {
+    background: #eef1f6;
+    font-family: system-ui, sans-serif;
+}
+
+/* ======= PAGE ROUTING ======= */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ======= AUTH VISIBILITY ======= */
+body.not-authenticated .role-logged-in { display: none; }
+body.authenticated .role-logged-out { display: none; }
+
+.role-admin { display: none !important; }
+body.is-admin .role-admin { display: block !important; }
+body.is-admin .dropdown-item.role-admin { display: block !important; }
+
+/* ======= CARD / TABLE ======= */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+h3, h4 {
+    margin-bottom: 20px;
+}
+
+/* ======= FORM CARD ======= */
+.form-card {
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* ======= PROFILE CARD ======= */
+.profile-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.profile-info-block {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 16px;
+}
+
+.profile-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1a1a2e;
+}
+
+.profile-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;
+    gap: 16px;
+}
+
+.profile-label {
+    width: 80px;
+    font-size: 0.875rem;
+    color: #888;
+    flex-shrink: 0;
+}
+
+.profile-value {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* ======= ROLE BADGE ======= */
+.role-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.role-badge.role-admin {
+    background: #dc3545;
+    color: white;
+    display: inline-block !important; /* override the nav hide rule */
+}
+
+.role-badge.role-user {
+    background: #0d6efd;
+    color: white;
+}
+
+/* ======= EDIT PROFILE BUTTON ======= */
+.btn-edit-profile {
+    border: 1.5px solid #0d6efd;
+    color: #0d6efd;
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.btn-edit-profile:hover {
+    background: #0d6efd;
+    color: white;
+}
+
+/* ======= EDIT PROFILE INLINE FORM ======= */
+.edit-profile-form {
+    background: #f9f9fb;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* ======= VERIFY EMAIL PAGE ======= */
+.verify-wrapper {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verify-card {
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 600px;
+}
+
+.alert-success {
+    background: #d1e7dd;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* ======= TOAST ======= */
+.toast {
+    min-width: 260px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* ======= NAVBAR ======= */
+.navbar-brand {
+    font-size: 1rem;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 576px) {
+    .form-card, .verify-card, .profile-card {
+        padding: 24px;
+    }
+}
