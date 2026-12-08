@@ -31,7 +31,9 @@ users.push({ id: 2, username: 'alice', password: bcrypt.hashSync('user123', 10),
 
 // POST /api/register
 app.post('/api/register', async (req, res) => {
-  const { username, password, role = 'user' } = req.body;
+  // Public sign-up always creates a regular user; any "role" in the body is ignored.
+  const { username, password } = req.body;
+  const role = 'user';
   if (!username || !password) {
     return res.status(400).json({ error: 'Username and password required' });
   }
