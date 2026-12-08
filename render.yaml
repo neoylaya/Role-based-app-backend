@@ -1,0 +1,16 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# One service serves both the API (/api/*) and the frontend (/).
+# Users are kept in memory, so no database is needed; demo accounts reset on restart.
+services:
+  - type: web
+    name: role-based-auth-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/content/guest
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true

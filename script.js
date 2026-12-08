@@ -1,4 +1,6 @@
-const API_URL = "http://localhost:3000/api";
+// Opened through VS Code Live Server (port 5500): talk to the local backend.
+// Served by the backend itself (local :3000 or hosted): use the same origin.
+const API_URL = location.port === "5500" ? "http://localhost:3000/api" : "/api";
 const STORAGE_KEY = "ipt_demo_v1";
 
 let currentUser = null;

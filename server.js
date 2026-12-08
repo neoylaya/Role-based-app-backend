@@ -2,16 +2,25 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
-const PORT = 3000;
-const SECRET_KEY = 'ryonusuke12';
+// Hosting platforms (e.g. Render) provide PORT and JWT_SECRET as environment variables.
+const PORT = process.env.PORT || 3000;
+const SECRET_KEY = process.env.JWT_SECRET || 'dev-only-secret-change-me';
 
 app.use(cors({
   origin: ['http://127.0.0.1:5500', 'http://localhost:5500']
 }));
 
 app.use(express.json());
+
+// Serve the frontend from the same server, so the hosted version is one URL.
+// Only these three files are public (not server.js or node_modules).
+const sendPage = file => (req, res) => res.sendFile(path.join(__dirname, file));
+app.get('/', sendPage('index.html'));
+app.get('/script.js', sendPage('script.js'));
+app.get('/style.css', sendPage('style.css'));
 
 // In-memory "database"
 let users = [];
@@ -91,7 +100,7 @@ function authorizeRole(role) {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Backend running on http://localhost:${PORT}`);
+  console.log(`Backend running on port ${PORT}`);
   console.log('Try logging in with:');
   console.log('  - Admin: email = admin@gmail.com, password = admin123');
   console.log('  - User:  email = alice@gmail.com, password = user123');
